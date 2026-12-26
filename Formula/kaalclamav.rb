@@ -2,7 +2,7 @@ class Kaalclamav < Formula
   desc "Lightweight C17 antivirus, kernel monitor, SSD TBW meter, and agentic threat suite"
   homepage "https://kaal581993.github.io/KAALCLAMAV/"
   url "https://github.com/Kaal581993/KAALCLAMAV/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "2d16c1802d635d1f162e32eba5c1197762eae879abde9c189ff142cc1b670136"
+  sha256 "df1de381a7a0353160152e3fd042a32167c54ac4662ce1a0e1e7a9b0785ef7cd"
   license "GPL-2.0-or-later"
 
   depends_on "cmake" => :build
@@ -11,11 +11,10 @@ class Kaalclamav < Formula
   depends_on "curl"
   depends_on "openssl@3"
   depends_on "yara"
-  depends_on "qt"
 
   def install
     system "cmake", "-S", ".", "-B", "build",
-           "-DCMAKE_PREFIX_PATH=#{Formula["qt"].opt_prefix}",
+           "-DKAAL_ENABLE_UI=OFF",
            *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
