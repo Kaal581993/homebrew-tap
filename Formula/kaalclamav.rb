@@ -1,8 +1,8 @@
 class Kaalclamav < Formula
-  desc "Lightweight C17 antivirus, ransomware canary guard, kernel monitor, SSD TBW meter, and agentic shield"
+  desc "Lightweight C17 antivirus, kernel monitor, SSD TBW meter, and agentic threat suite"
   homepage "https://kaal581993.github.io/KAALCLAMAV/"
-  url "https://github.com/Kaal581993/KAALCLAMAV/archive/refs/tags/v0.2.2.tar.gz"
-  sha256 "4b2ca009e523e3f2eb62572342c425fe3d0ccbb74055ef31854a529da7af4802"
+  url "https://github.com/Kaal581993/KAAL_SHANI_Security_Agent/archive/refs/tags/v2.1.1.tar.gz"
+  sha256 "6f287726d6eaf79dd2baf4f2da7fcfff0ae7d01ffa65a41eb4bf997d42c6d3a0"
   license "GPL-2.0-or-later"
 
   depends_on "cmake" => :build
@@ -13,8 +13,7 @@ class Kaalclamav < Formula
   depends_on "yara"
 
   def install
-    system "cmake", "-S", ".", "-B", "build",
-           "-DENABLE_CLAMAV=ON",
+    system "cmake", "-S", "native", "-B", "build",
            "-DKAAL_ENABLE_UI=OFF",
            *std_cmake_args
     system "cmake", "--build", "build"
@@ -22,7 +21,7 @@ class Kaalclamav < Formula
   end
 
   test do
-    assert_match "KAALCLAMAV", shell_output("#{bin}/kaalclamav --version")
-    system "#{bin}/kaalclamav", "--self-test"
+    assert_match "KAAL", shell_output("#{bin}/kaal-security-agent --version")
+    system "#{bin}/kaal-security-agent", "--self-test"
   end
 end
