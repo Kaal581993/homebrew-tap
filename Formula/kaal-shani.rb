@@ -1,20 +1,20 @@
 class KaalShani < Formula
   desc "Hybrid Rust/C17 AI agent security suite, MCP runtime firewall, skill scanner, and hardware privacy shield"
   homepage "https://github.com/Kaal581993/KAAL_SHANI_Security_Agent"
-  version "2.2.2"
+  version "2.3.0"
   license "GPL-2.0-or-later"
 
   on_macos do
     on_arm do
-      url "https://github.com/Kaal581993/KAAL_SHANI_Security_Agent/releases/download/v2.2.2/kaal-shani-v2.2.2-aarch64-apple-darwin.tar.gz"
-      sha256 "b76fb64169972383b2ccfff0d486ff3feb5458abaed9835b6dea7bc7fff00cf3"
+      url "https://github.com/Kaal581993/KAAL_SHANI_Security_Agent/releases/download/v2.3.0/kaal-shani-v2.3.0-aarch64-apple-darwin.tar.gz"
+      sha256 "81a10f6ffd7ca55f78265106931e7abe5699d91b26801433dafddc4d73a708d2"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/Kaal581993/KAAL_SHANI_Security_Agent/releases/download/v2.2.2/kaal-shani-v2.2.2-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "ca3d9734caa304728e81ee858e678721e8ac48b129cd08e68fe8a110d8540c27"
+      url "https://github.com/Kaal581993/KAAL_SHANI_Security_Agent/releases/download/v2.3.0/kaal-shani-v2.3.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "9b97481721c9ce1e8d247215a96c8ce2db67d5d125161ab1483c8d9cc27b27bf"
     end
   end
 
@@ -23,6 +23,6 @@ class KaalShani < Formula
   end
 
   test do
-    assert_match "kaal-shani 2.2.2", shell_output("#{bin}/kaal-shani --version")
+    assert_match "kaal-shani 2.3.0", shell_output("#{bin}/kaal-shani --version")
   end
 end
